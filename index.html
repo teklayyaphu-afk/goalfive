@@ -149,10 +149,14 @@ const matches = [
   "Inter Milan vs AC Milan"
 ];
 
-let predictions = {};
+let predictions = JSON.parse(
+  localStorage.getItem("goalfive_predictions") || "{}"
+);
 
 function showMatches() {
   const list = document.getElementById("matchList");
+
+  list.innerHTML = "";
 
   matches.forEach((match, index) => {
     list.innerHTML += `
@@ -166,6 +170,8 @@ function showMatches() {
       </div>
     `;
   });
+
+  restorePredictions();
 }
 
 function choose(index, result, button) {
@@ -174,8 +180,26 @@ function choose(index, result, button) {
   const buttons = button.parentElement.querySelectorAll("button");
 
   buttons.forEach(b => b.classList.remove("selected"));
-
   button.classList.add("selected");
+
+  localStorage.setItem(
+    "goalfive_predictions",
+    JSON.stringify(predictions)
+  );
+}
+
+function restorePredictions() {
+  document.querySelectorAll(".match").forEach((match, index) => {
+    const result = predictions[index];
+
+    if (result) {
+      match.querySelectorAll("button").forEach(button => {
+        if (button.innerText === result) {
+          button.classList.add("selected");
+        }
+      });
+    }
+  });
 }
 
 function submitPredictions() {
@@ -185,8 +209,13 @@ function submitPredictions() {
     return;
   }
 
+  localStorage.setItem(
+    "goalfive_predictions",
+    JSON.stringify(predictions)
+  );
+
   document.getElementById("message").innerText =
-    "Congratulations! Your five predictions have been submitted.";
+    "Your predictions have been saved successfully!";
 
   document.getElementById("message").style.color = "#20d879";
 }
