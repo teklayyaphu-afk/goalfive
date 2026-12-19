@@ -269,6 +269,28 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  window.savePrediction = async function(predictionData) {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please log in before saving predictions.");
+    return;
+  }
+
+  try {
+    await addDoc(
+      collection(db, "users", user.uid, "predictions"),
+      {
+        predictions: predictionData,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    alert("Your predictions have been saved successfully!");
+  } catch (error) {
+    alert("Error saving predictions: " + error.message);
+  }
+};
 window.register = async function() {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
