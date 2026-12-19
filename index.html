@@ -271,7 +271,14 @@ window.register = async function() {
   const password = document.getElementById("password").value;
 
   try {
-    await createUserWithEmailAndPassword(auth, email, password);
+  const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+
+const user = userCredential.user;
+
+await setDoc(doc(db, "users", user.uid), {
+  email: user.email,
+  createdAt: new Date().toISOString()
+});
     document.getElementById("authMessage").innerText =
       "Account created successfully!";
   } catch (error) {
