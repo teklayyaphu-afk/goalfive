@@ -240,6 +240,59 @@ function submitPredictions() {
 
 showMatches();
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.register = async function() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    document.getElementById("authMessage").innerText =
+      "Account created successfully!";
+  } catch (error) {
+    document.getElementById("authMessage").innerText = error.message;
+  }
+};
+
+window.login = async function() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    document.getElementById("authMessage").innerText =
+      "Welcome back to GOALFIVE!";
+  } catch (error) {
+    document.getElementById("authMessage").innerText = error.message;
+  }
+};
+
+window.logout = async function() {
+  await signOut(auth);
+  document.getElementById("authMessage").innerText =
+    "You have logged out.";
+};
+</script>
 </body>
   </html>
