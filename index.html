@@ -220,7 +220,7 @@ function restorePredictions() {
   });
 }
 
-function submitPredictions() {
+async function submitPredictions() {
   if (Object.keys(predictions).length !== 5) {
     document.getElementById("message").innerText =
       "Please predict all five matches first.";
@@ -232,11 +232,13 @@ function submitPredictions() {
     JSON.stringify(predictions)
   );
 
+  await window.savePrediction(predictions);
+
   document.getElementById("message").innerText =
-    "Your predictions have been saved successfully!";
+    "Your predictions have been submitted!";
 
   document.getElementById("message").style.color = "#20d879";
-}
+  }
 
 showMatches();
 </script>
