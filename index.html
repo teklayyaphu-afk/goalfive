@@ -291,6 +291,49 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  window.loadLeaderboard = async function() {
+  const leaderboardList =
+    document.getElementById("leaderboardList");
+
+  try {
+    const usersQuery = query(
+      collection(db, "users"),
+      orderBy("points", "desc"),
+      limit(10)
+    );
+
+    const snapshot = await getDocs(usersQuery);
+
+    leaderboardList.innerHTML = "";
+
+    if (snapshot.empty) {
+      leaderboardList.innerHTML =
+        "<tr><td colspan='3'>No players yet.</td></tr>";
+      return;
+    }
+
+    let rank = 1;
+
+    snapshot.forEach((userDoc) => {
+      const user = userDoc.data();
+
+      leaderboardList.innerHTML += `
+        <tr>
+          <td>${rank}</td>
+          <td>${user.name || "GOALFIVE Player"}</td>
+          <td>${user.points || 0}</td>
+        </tr>
+      `;
+
+      rank++;
+    });
+
+  } catch (error) {
+    leaderboardList.innerHTML =
+      "<tr><td colspan='3'>Leaderboard unavailable.</td></tr>";
+    console.error(error);
+  }
+};
   window.savePrediction = async function(predictionData) {
   const user = auth.currentUser;
 
