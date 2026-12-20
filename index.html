@@ -265,7 +265,8 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
   getFirestore,
@@ -290,7 +291,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-  auth.onAuthStateChanged(() => {
+onAuthStateChanged(auth, () => {
   window.loadLeaderboard();
 });
 const db = getFirestore(app);
