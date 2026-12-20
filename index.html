@@ -290,6 +290,9 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+  auth.onAuthStateChanged(() => {
+  window.loadLeaderboard();
+});
 const db = getFirestore(app);
   window.loadLeaderboard = async function() {
   const leaderboardList =
